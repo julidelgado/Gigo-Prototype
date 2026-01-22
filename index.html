@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gigo - Micro-Sprint Gigs for Students & SMEs</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="showPage('landing')">
+                <img src="gigo logo.jpg" alt="Gigo" class="logo-img">
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#" onclick="showPage('sprints')">Browse Sprints</a>
+                <a href="#" onclick="showPage('how-it-works')">How It Works</a>
+                <a href="#" onclick="showPage('post-sprint')">Post a Sprint</a>
+            </div>
+            <div class="nav-auth" id="navAuth">
+                <button class="btn btn-outline" onclick="openModal('login')">Log In</button>
+                <button class="btn btn-primary" onclick="openModal('signup')">Sign Up</button>
+            </div>
+            <div class="nav-user" id="navUser" style="display: none;">
+                <span class="user-name" id="userName"></span>
+                <button class="btn btn-outline" onclick="showPage('dashboard')">Dashboard</button>
+                <button class="btn btn-text" onclick="logout()">Log Out</button>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Landing Page -->
+    <main id="page-landing" class="page active">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Real Experience.<br>Real Pay.<br><span class="highlight">10 Hours.</span></h1>
+                <p class="hero-subtitle">Connect with Barcelona SMEs for micro-sprint projects. Build your portfolio, earn money, and get references — all in one week.</p>
+                <div class="hero-cta">
+                    <button class="btn btn-primary btn-large" onclick="openModal('signup')">Join as Student</button>
+                    <button class="btn btn-outline btn-large" onclick="openModal('signup-business')">I'm a Business</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat"><span class="stat-number">150+</span><span class="stat-label">Students Ready</span></div>
+                    <div class="stat"><span class="stat-number">45</span><span class="stat-label">Active Sprints</span></div>
+                    <div class="stat"><span class="stat-number">10h</span><span class="stat-label">Fixed Scope</span></div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="sprint-card-preview">
+                    <span class="sprint-tag">Marketing</span>
+                    <h3>Instagram Reboot</h3>
+                    <p>Content plan + 10 posts + captions</p>
+                    <div class="sprint-meta">
+                        <span class="price">€120</span>
+                        <span class="duration">10 hours</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sprint-examples" id="sprint-examples">
+            <h2>Popular Sprint Templates</h2>
+            <p class="section-subtitle">Fixed scope. Fixed price. Delivered in one week.</p>
+            <div class="sprint-grid">
+                <div class="sprint-card" onclick="showSprintDetail('instagram')">
+                    <div class="sprint-icon">📱</div>
+                    <span class="sprint-tag">Social Media</span>
+                    <h3>Instagram Reboot</h3>
+                    <p>Content strategy + 10 designed posts + captions + posting schedule</p>
+                    <div class="sprint-meta">
+                        <span class="price">€120</span>
+                        <span class="duration">10 hours</span>
+                    </div>
+                </div>
+                <div class="sprint-card" onclick="showSprintDetail('tiktok')">
+                    <div class="sprint-icon">🎬</div>
+                    <span class="sprint-tag">Video</span>
+                    <h3>TikTok Starter Pack</h3>
+                    <p>5 video scripts + shot lists + editing templates + trending sounds</p>
+                    <div class="sprint-meta">
+                        <span class="price">€150</span>
+                        <span class="duration">10 hours</span>
+                    </div>
+                </div>
+                <div class="sprint-card" onclick="showSprintDetail('website')">
+                    <div class="sprint-icon">🌐</div>
+                    <span class="sprint-tag">Web</span>
+                    <h3>Landing Page</h3>
+                    <p>1-page website in Webflow/Wix + copy + mobile responsive + basic SEO</p>
+                    <div class="sprint-meta">
+                        <span class="price">€180</span>
+                        <span class="duration">10 hours</span>
+                    </div>
+                </div>
+                <div class="sprint-card" onclick="showSprintDetail('translation')">
+                    <div class="sprint-icon">🌍</div>
+                    <span class="sprint-tag">Translation</span>
+                    <h3>Menu + Google Maps</h3>
+                    <p>Menu translation (EN/ES/CAT) + Google Business optimization</p>
+                    <div class="sprint-meta">
+                        <span class="price">€100</span>
+                        <span class="duration">10 hours</span>
+                    </div>
+                </div>
+                <div class="sprint-card" onclick="showSprintDetail('excel')">
+                    <div class="sprint-icon">📊</div>
+                    <span class="sprint-tag">Data</span>
+                    <h3>Excel Dashboard</h3>
+                    <p>Data cleanup + automated dashboard + charts + documentation</p>
+                    <div class="sprint-meta">
+                        <span class="price">€130</span>
+                        <span class="duration">10 hours</span>
+                    </div>
+                </div>
+                <div class="sprint-card" onclick="showSprintDetail('design')">
+                    <div class="sprint-icon">🎨</div>
+                    <span class="sprint-tag">Design</span>
+                    <h3>Brand Refresh</h3>
+                    <p>Logo variations + color palette + social templates + brand guide</p>
+                    <div class="sprint-meta">
+                        <span class="price">€160</span>
+                        <span class="duration">10 hours</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-it-works-preview">
+            <h2>How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Choose a Sprint</h3>
+                    <p>Browse fixed-scope projects that match your skills</p>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Get Matched</h3>
+                    <p>Apply with your portfolio. Business picks from 3 candidates.</p>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Deliver & Get Paid</h3>
+                    <p>Complete the sprint. Payment released on delivery.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="trust-section">
+            <h2>Built-in Trust & Safety</h2>
+            <div class="trust-grid">
+                <div class="trust-item">
+                    <span class="trust-icon">🔒</span>
+                    <h4>Escrow Payments</h4>
+                    <p>Business pays upfront, funds released on delivery</p>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-icon">✅</span>
+                    <h4>Verified Students</h4>
+                    <p>University-endorsed profiles from ESADE & top Barcelona schools</p>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-icon">⭐</span>
+                    <h4>Ratings & Reviews</h4>
+                    <p>Build reputation with each completed sprint</p>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-icon">📋</span>
+                    <h4>Clear Scope</h4>
+                    <p>Fixed deliverables, 1 revision included, no surprises</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>Ready to Start?</h2>
+                <p>Join the waitlist and be first to access Barcelona's micro-sprint marketplace</p>
+                <form class="waitlist-form" onsubmit="submitWaitlist(event)">
+                    <input type="email" placeholder="Enter your email" required id="waitlistEmail">
+                    <select id="waitlistType">
+                        <option value="student">I'm a Student</option>
+                        <option value="business">I'm a Business</option>
+                    </select>
+                    <button type="submit" class="btn btn-primary">Join Waitlist</button>
+                </form>
+                <p class="waitlist-count"><span id="waitlistCount">247</span> people already signed up</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Sprints Browse Page -->
+    <main id="page-sprints" class="page">
+        <section class="sprints-header">
+            <h1>Browse Sprints</h1>
+            <p>Find your next micro-project and start building your portfolio</p>
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterSprints('all')">All</button>
+                <button class="filter-btn" onclick="filterSprints('marketing')">Marketing</button>
+                <button class="filter-btn" onclick="filterSprints('web')">Web</button>
+                <button class="filter-btn" onclick="filterSprints('data')">Data</button>
+                <button class="filter-btn" onclick="filterSprints('design')">Design</button>
+                <button class="filter-btn" onclick="filterSprints('translation')">Translation</button>
+            </div>
+        </section>
+        <section class="sprints-list">
+            <div class="sprint-grid" id="sprintsGrid">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Sprint Detail Page -->
+    <main id="page-sprint-detail" class="page">
+        <div class="sprint-detail" id="sprintDetail">
+            <!-- Populated by JS -->
+        </div>
+    </main>
+
+    <!-- How It Works Page -->
+    <main id="page-how-it-works" class="page">
+        <section class="hiw-hero">
+            <h1>How Gigo Works</h1>
+            <p>Get real experience in days, not months</p>
+        </section>
+
+        <section class="hiw-tabs">
+            <button class="hiw-tab active" onclick="showHiwTab('student')">For Students</button>
+            <button class="hiw-tab" onclick="showHiwTab('business')">For Businesses</button>
+        </section>
+
+        <section class="hiw-content" id="hiw-student">
+            <div class="hiw-step">
+                <div class="hiw-step-visual">
+                    <div class="step-number-large">1</div>
+                </div>
+                <div class="hiw-step-content">
+                    <h3>Create Your Profile</h3>
+                    <p>Sign up with your university email. Add your skills, upload sample work, and set your availability. Takes 5 minutes.</p>
+                </div>
+            </div>
+            <div class="hiw-step">
+                <div class="hiw-step-visual">
+                    <div class="step-number-large">2</div>
+                </div>
+                <div class="hiw-step-content">
+                    <h3>Browse & Apply</h3>
+                    <p>Find sprints that match your skills. Each sprint has a clear scope, price, and timeline. Apply with a quick pitch.</p>
+                </div>
+            </div>
+            <div class="hiw-step">
+                <div class="hiw-step-visual">
+                    <div class="step-number-large">3</div>
+                </div>
+                <div class="hiw-step-content">
+                    <h3>Get Selected</h3>
+                    <p>Businesses review applicants and pick from the top 3. You'll be notified if selected.</p>
+                </div>
+            </div>
+            <div class="hiw-step">
+                <div class="hiw-step-visual">
+                    <div class="step-number-large">4</div>
+                </div>
+                <div class="hiw-step-content">
+                    <h3>Deliver the Sprint</h3>
+                    <p>Complete the work within one week. Submit deliverables through the platform. One revision included.</p>
+                </div>
+            </div>
+            <div class="hiw-step">
+                <div class="hiw-step-visual">
+                    <div class="step-number-large">5</div>
+                </div>
+                <div class="hiw-step-content">
+                    <h3>Get Paid + Reviewed</h3>
+                    <p>Payment is released upon delivery approval. Get a review for your profile. Add to your portfolio.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="hiw-content" id="hiw-business" style="display: none;">
+            <div class="hiw-step">
+                <div class="hiw-step-visual">
+                    <div class="step-number-large">1</div>
+                </div>
+                <div class="hiw-step-content">
+                    <h3>Post a Sprint</h3>
+                    <p>Choose from templates or create custom. Set your budget and timeline. Takes 3 minutes.</p>
+                </div>
+            </div>
+            <div class="hiw-step">
+                <div class="hiw-step-visual">
+                    <div class="step-number-large">2</div>
+                </div>
+                <div class="hiw-step-content">
+                    <h3>Review Candidates</h3>
+                    <p>Receive applications from verified students. Review portfolios. Pick your top choice.</p>
+                </div>
+            </div>
+            <div class="hiw-step">
+                <div class="hiw-step-visual">
+                    <div class="step-number-large">3</div>
+                </div>
+                <div class="hiw-step-content">
+                    <h3>Secure Payment</h3>
+                    <p>Pay upfront to escrow. Funds are held safely until work is approved.</p>
+                </div>
+            </div>
+            <div class="hiw-step">
+                <div class="hiw-step-visual">
+                    <div class="step-number-large">4</div>
+                </div>
+                <div class="hiw-step-content">
+                    <h3>Receive & Review</h3>
+                    <p>Get your deliverables. Request one revision if needed. Approve to release payment.</p>
+                </div>
+            </div>
+            <div class="hiw-step">
+                <div class="hiw-step-visual">
+                    <div class="step-number-large">5</div>
+                </div>
+                <div class="hiw-step-content">
+                    <h3>Repeat</h3>
+                    <p>Loved working with a student? Re-hire them directly for future sprints.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Post Sprint Page (Business) -->
+    <main id="page-post-sprint" class="page">
+        <section class="post-sprint-container">
+            <h1>Post a Sprint</h1>
+            <p>Get help from talented students in Barcelona</p>
+
+            <div class="post-sprint-options">
+                <h3>Choose a template or create custom</h3>
+                <div class="template-grid">
+                    <div class="template-card" onclick="selectTemplate('instagram')">
+                        <span class="template-icon">📱</span>
+                        <h4>Instagram Reboot</h4>
+                        <p>€120 · 10 hours</p>
+                    </div>
+                    <div class="template-card" onclick="selectTemplate('tiktok')">
+                        <span class="template-icon">🎬</span>
+                        <h4>TikTok Starter</h4>
+                        <p>€150 · 10 hours</p>
+                    </div>
+                    <div class="template-card" onclick="selectTemplate('website')">
+                        <span class="template-icon">🌐</span>
+                        <h4>Landing Page</h4>
+                        <p>€180 · 10 hours</p>
+                    </div>
+                    <div class="template-card" onclick="selectTemplate('translation')">
+                        <span class="template-icon">🌍</span>
+                        <h4>Translation Pack</h4>
+                        <p>€100 · 10 hours</p>
+                    </div>
+                    <div class="template-card" onclick="selectTemplate('excel')">
+                        <span class="template-icon">📊</span>
+                        <h4>Excel Dashboard</h4>
+                        <p>€130 · 10 hours</p>
+                    </div>
+                    <div class="template-card template-custom" onclick="selectTemplate('custom')">
+                        <span class="template-icon">✏️</span>
+                        <h4>Custom Sprint</h4>
+                        <p>Define your own</p>
+                    </div>
+                </div>
+            </div>
+
+            <form class="post-sprint-form" id="postSprintForm" style="display: none;" onsubmit="submitSprint(event)">
+                <h3>Sprint Details</h3>
+                <div class="form-group">
+                    <label>Sprint Title</label>
+                    <input type="text" id="sprintTitle" placeholder="e.g., Instagram content for my café" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="sprintCategory">
+                        <option value="marketing">Marketing & Social</option>
+                        <option value="web">Web & Tech</option>
+                        <option value="design">Design</option>
+                        <option value="data">Data & Analytics</option>
+                        <option value="translation">Translation</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>What do you need? (Deliverables)</label>
+                    <textarea id="sprintDeliverables" placeholder="List the specific things you want delivered..." required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Budget (€)</label>
+                        <input type="number" id="sprintBudget" placeholder="120" min="50" max="500" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Deadline</label>
+                        <select id="sprintDeadline">
+                            <option value="1week">1 week</option>
+                            <option value="2weeks">2 weeks</option>
+                            <option value="flexible">Flexible</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>About Your Business</label>
+                    <input type="text" id="businessName" placeholder="Business name" required>
+                    <input type="text" id="businessType" placeholder="Type (café, gym, agency...)" required style="margin-top: 10px;">
+                </div>
+                <button type="submit" class="btn btn-primary btn-large">Post Sprint — €15 Platform Fee</button>
+                <p class="form-note">You'll only be charged if you select a student</p>
+            </form>
+        </section>
+    </main>
+
+    <!-- Student Dashboard -->
+    <main id="page-dashboard" class="page">
+        <div class="dashboard-container">
+            <aside class="dashboard-sidebar">
+                <div class="profile-summary">
+                    <div class="avatar" id="dashboardAvatar">MS</div>
+                    <h3 id="dashboardName">Maria Santos</h3>
+                    <p class="profile-school">ESADE Business School</p>
+                    <div class="profile-rating">⭐ 4.9 (12 reviews)</div>
+                </div>
+                <nav class="dashboard-nav">
+                    <a href="#" class="active" onclick="showDashboardTab('overview')">Overview</a>
+                    <a href="#" onclick="showDashboardTab('applications')">My Applications</a>
+                    <a href="#" onclick="showDashboardTab('active')">Active Sprints</a>
+                    <a href="#" onclick="showDashboardTab('completed')">Completed</a>
+                    <a href="#" onclick="showDashboardTab('profile')">Edit Profile</a>
+                </nav>
+            </aside>
+            <div class="dashboard-main">
+                <!-- Overview Tab -->
+                <div class="dashboard-tab active" id="tab-overview">
+                    <h2>Welcome back, <span id="welcomeName">Maria</span>!</h2>
+                    <div class="stats-row">
+                        <div class="stat-card">
+                            <span class="stat-value">€1,440</span>
+                            <span class="stat-label">Total Earned</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value">12</span>
+                            <span class="stat-label">Sprints Completed</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value">2</span>
+                            <span class="stat-label">Active Now</span>
+                        </div>
+                    </div>
+                    <h3>Recommended Sprints</h3>
+                    <div class="recommended-sprints" id="recommendedSprints">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Applications Tab -->
+                <div class="dashboard-tab" id="tab-applications">
+                    <h2>My Applications</h2>
+                    <div class="applications-list" id="applicationsList">
+                        <div class="application-item">
+                            <div class="application-info">
+                                <h4>Social Media for Gym BCN</h4>
+                                <p>Applied 2 days ago</p>
+                            </div>
+                            <span class="status-badge pending">Under Review</span>
+                        </div>
+                        <div class="application-item">
+                            <div class="application-info">
+                                <h4>Website for Local Bakery</h4>
+                                <p>Applied 5 days ago</p>
+                            </div>
+                            <span class="status-badge rejected">Not Selected</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Sprints Tab -->
+                <div class="dashboard-tab" id="tab-active">
+                    <h2>Active Sprints</h2>
+                    <div class="active-sprints" id="activeSprintsList">
+                        <div class="active-sprint-card">
+                            <div class="sprint-header">
+                                <h4>Instagram Reboot — Café Raval</h4>
+                                <span class="status-badge active">In Progress</span>
+                            </div>
+                            <div class="sprint-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 60%"></div>
+                                </div>
+                                <span>60% complete</span>
+                            </div>
+                            <div class="sprint-deadline">
+                                <span>⏰ Due in 3 days</span>
+                                <button class="btn btn-primary btn-small" onclick="openSubmitModal()">Submit Deliverables</button>
+                            </div>
+                        </div>
+                        <div class="active-sprint-card">
+                            <div class="sprint-header">
+                                <h4>TikTok Strategy — Yoga Studio</h4>
+                                <span class="status-badge active">In Progress</span>
+                            </div>
+                            <div class="sprint-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 25%"></div>
+                                </div>
+                                <span>25% complete</span>
+                            </div>
+                            <div class="sprint-deadline">
+                                <span>⏰ Due in 6 days</span>
+                                <button class="btn btn-outline btn-small">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Completed Tab -->
+                <div class="dashboard-tab" id="tab-completed">
+                    <h2>Completed Sprints</h2>
+                    <div class="completed-sprints" id="completedSprintsList">
+                        <div class="completed-sprint-card">
+                            <div class="completed-info">
+                                <h4>Landing Page — Tech Startup</h4>
+                                <p>Completed Jan 15, 2026</p>
+                                <div class="review">⭐⭐⭐⭐⭐ "Excellent work, very professional!"</div>
+                            </div>
+                            <span class="earned">+€180</span>
+                        </div>
+                        <div class="completed-sprint-card">
+                            <div class="completed-info">
+                                <h4>Excel Dashboard — Restaurant Chain</h4>
+                                <p>Completed Jan 8, 2026</p>
+                                <div class="review">⭐⭐⭐⭐⭐ "Exactly what we needed"</div>
+                            </div>
+                            <span class="earned">+€130</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Tab -->
+                <div class="dashboard-tab" id="tab-profile">
+                    <h2>Edit Profile</h2>
+                    <form class="profile-form" onsubmit="saveProfile(event)">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" value="Maria Santos" id="profileName">
+                        </div>
+                        <div class="form-group">
+                            <label>University</label>
+                            <input type="text" value="ESADE Business School" id="profileSchool">
+                        </div>
+                        <div class="form-group">
+                            <label>Skills</label>
+                            <div class="skills-input">
+                                <span class="skill-tag">Social Media <button type="button">×</button></span>
+                                <span class="skill-tag">Content Writing <button type="button">×</button></span>
+                                <span class="skill-tag">Canva <button type="button">×</button></span>
+                                <span class="skill-tag">Video Editing <button type="button">×</button></span>
+                                <input type="text" placeholder="Add skill...">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Bio</label>
+                            <textarea id="profileBio">Marketing student passionate about helping local businesses grow their online presence. Fluent in English, Spanish, and Catalan.</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Portfolio Link</label>
+                            <input type="url" value="https://behance.net/mariasantos" id="profilePortfolio">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Business Dashboard -->
+    <main id="page-business-dashboard" class="page">
+        <div class="dashboard-container">
+            <aside class="dashboard-sidebar">
+                <div class="profile-summary">
+                    <div class="avatar business-avatar">CR</div>
+                    <h3>Café Raval</h3>
+                    <p class="profile-school">Coffee Shop · Born</p>
+                </div>
+                <nav class="dashboard-nav">
+                    <a href="#" class="active" onclick="showBusinessTab('overview')">Overview</a>
+                    <a href="#" onclick="showBusinessTab('posted')">My Sprints</a>
+                    <a href="#" onclick="showBusinessTab('candidates')">Review Candidates</a>
+                    <a href="#" onclick="showBusinessTab('active')">Active Projects</a>
+                </nav>
+            </aside>
+            <div class="dashboard-main">
+                <!-- Business Overview -->
+                <div class="dashboard-tab active" id="btab-overview">
+                    <h2>Business Dashboard</h2>
+                    <div class="stats-row">
+                        <div class="stat-card">
+                            <span class="stat-value">3</span>
+                            <span class="stat-label">Active Sprints</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value">8</span>
+                            <span class="stat-label">Candidates</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value">5</span>
+                            <span class="stat-label">Completed</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-large" onclick="showPage('post-sprint')" style="margin-top: 20px;">+ Post New Sprint</button>
+                </div>
+
+                <!-- Candidates Tab -->
+                <div class="dashboard-tab" id="btab-candidates">
+                    <h2>Review Candidates</h2>
+                    <h4 style="margin-bottom: 15px; color: #666;">For: Instagram Reboot Sprint</h4>
+                    <div class="candidates-list">
+                        <div class="candidate-card">
+                            <div class="candidate-header">
+                                <div class="avatar">MS</div>
+                                <div class="candidate-info">
+                                    <h4>Maria Santos</h4>
+                                    <p>ESADE · ⭐ 4.9 (12 reviews)</p>
+                                </div>
+                            </div>
+                            <p class="candidate-pitch">"I've helped 5 cafés in Barcelona grow their Instagram. I understand the local market and can create content that resonates with both tourists and locals."</p>
+                            <div class="candidate-skills">
+                                <span class="skill-tag">Social Media</span>
+                                <span class="skill-tag">Content</span>
+                                <span class="skill-tag">Canva</span>
+                            </div>
+                            <div class="candidate-actions">
+                                <button class="btn btn-outline" onclick="viewStudentProfile()">View Portfolio</button>
+                                <button class="btn btn-primary" onclick="selectCandidate('maria')">Select Maria</button>
+                            </div>
+                        </div>
+                        <div class="candidate-card">
+                            <div class="candidate-header">
+                                <div class="avatar">JL</div>
+                                <div class="candidate-info">
+                                    <h4>Jan Lindgren</h4>
+                                    <p>UPF · ⭐ 4.7 (8 reviews)</p>
+                                </div>
+                            </div>
+                            <p class="candidate-pitch">"Erasmus student with 3 years of social media experience. I bring a fresh European perspective to content creation."</p>
+                            <div class="candidate-skills">
+                                <span class="skill-tag">Photography</span>
+                                <span class="skill-tag">Instagram</span>
+                                <span class="skill-tag">Reels</span>
+                            </div>
+                            <div class="candidate-actions">
+                                <button class="btn btn-outline" onclick="viewStudentProfile()">View Portfolio</button>
+                                <button class="btn btn-primary" onclick="selectCandidate('jan')">Select Jan</button>
+                            </div>
+                        </div>
+                        <div class="candidate-card">
+                            <div class="candidate-header">
+                                <div class="avatar">AC</div>
+                                <div class="candidate-info">
+                                    <h4>Ana Costa</h4>
+                                    <p>UAB · ⭐ 4.8 (6 reviews)</p>
+                                </div>
+                            </div>
+                            <p class="candidate-pitch">"Trilingual content creator specializing in food & beverage. Love creating authentic stories for local spots."</p>
+                            <div class="candidate-skills">
+                                <span class="skill-tag">Content</span>
+                                <span class="skill-tag">Trilingual</span>
+                                <span class="skill-tag">Food</span>
+                            </div>
+                            <div class="candidate-actions">
+                                <button class="btn btn-outline" onclick="viewStudentProfile()">View Portfolio</button>
+                                <button class="btn btn-primary" onclick="selectCandidate('ana')">Select Ana</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Posted Sprints Tab -->
+                <div class="dashboard-tab" id="btab-posted">
+                    <h2>My Posted Sprints</h2>
+                    <div class="posted-sprints-list">
+                        <div class="posted-sprint-item">
+                            <div class="posted-info">
+                                <h4>Instagram Reboot</h4>
+                                <p>Posted Jan 18 · 3 applicants</p>
+                            </div>
+                            <span class="status-badge pending">Reviewing</span>
+                            <button class="btn btn-outline btn-small" onclick="showBusinessTab('candidates')">View Candidates</button>
+                        </div>
+                        <div class="posted-sprint-item">
+                            <div class="posted-info">
+                                <h4>Menu Translation</h4>
+                                <p>Posted Jan 10 · Assigned to Pedro M.</p>
+                            </div>
+                            <span class="status-badge active">In Progress</span>
+                            <button class="btn btn-outline btn-small">View Progress</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Projects Tab -->
+                <div class="dashboard-tab" id="btab-active">
+                    <h2>Active Projects</h2>
+                    <div class="active-project-card">
+                        <div class="project-header">
+                            <h4>Menu Translation</h4>
+                            <span class="status-badge active">In Progress</span>
+                        </div>
+                        <div class="project-student">
+                            <div class="avatar small">PM</div>
+                            <span>Pedro Martinez · UAB</span>
+                        </div>
+                        <div class="sprint-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 80%"></div>
+                            </div>
+                            <span>80% complete · Due in 2 days</span>
+                        </div>
+                        <button class="btn btn-outline btn-small">Message Pedro</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="modal-login">
+        <button class="modal-close" onclick="closeModal()">×</button>
+        <h2>Welcome Back</h2>
+        <form onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="loginEmail" placeholder="you@university.edu" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Log In</button>
+        </form>
+        <p class="modal-footer">Don't have an account? <a href="#" onclick="switchModal('signup')">Sign up</a></p>
+    </div>
+
+    <!-- Student Signup Modal -->
+    <div class="modal" id="modal-signup">
+        <button class="modal-close" onclick="closeModal()">×</button>
+        <h2>Join as Student</h2>
+        <form onsubmit="handleStudentSignup(event)">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="signupName" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+                <label>University Email</label>
+                <input type="email" id="signupEmail" placeholder="you@university.edu" required>
+            </div>
+            <div class="form-group">
+                <label>University</label>
+                <select id="signupSchool">
+                    <option value="">Select your university</option>
+                    <option value="esade">ESADE</option>
+                    <option value="upf">UPF</option>
+                    <option value="uab">UAB</option>
+                    <option value="ub">UB</option>
+                    <option value="iese">IESE</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="signupPassword" placeholder="••••••••" required>
+            </div>
+            <div class="form-group">
+                <label>Top Skills (select up to 3)</label>
+                <div class="skill-checkboxes">
+                    <label><input type="checkbox" value="social"> Social Media</label>
+                    <label><input type="checkbox" value="content"> Content Writing</label>
+                    <label><input type="checkbox" value="design"> Graphic Design</label>
+                    <label><input type="checkbox" value="web"> Web Development</label>
+                    <label><input type="checkbox" value="video"> Video Editing</label>
+                    <label><input type="checkbox" value="data"> Data/Excel</label>
+                    <label><input type="checkbox" value="translation"> Translation</label>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+        </form>
+        <p class="modal-footer">Already have an account? <a href="#" onclick="switchModal('login')">Log in</a></p>
+    </div>
+
+    <!-- Business Signup Modal -->
+    <div class="modal" id="modal-signup-business">
+        <button class="modal-close" onclick="closeModal()">×</button>
+        <h2>Join as Business</h2>
+        <form onsubmit="handleBusinessSignup(event)">
+            <div class="form-group">
+                <label>Business Name</label>
+                <input type="text" id="bizName" placeholder="Your business name" required>
+            </div>
+            <div class="form-group">
+                <label>Business Type</label>
+                <select id="bizType">
+                    <option value="">Select type</option>
+                    <option value="cafe">Café / Restaurant</option>
+                    <option value="retail">Retail / Shop</option>
+                    <option value="fitness">Gym / Fitness</option>
+                    <option value="beauty">Beauty / Salon</option>
+                    <option value="hotel">Hotel / Hostel</option>
+                    <option value="agency">Agency / Startup</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Contact Email</label>
+                <input type="email" id="bizEmail" placeholder="you@business.com" required>
+            </div>
+            <div class="form-group">
+                <label>Neighborhood</label>
+                <select id="bizNeighborhood">
+                    <option value="">Select area</option>
+                    <option value="born">El Born</option>
+                    <option value="raval">El Raval</option>
+                    <option value="gracia">Gràcia</option>
+                    <option value="eixample">Eixample</option>
+                    <option value="barceloneta">Barceloneta</option>
+                    <option value="poblenou">Poblenou</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="bizPassword" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Create Business Account</button>
+        </form>
+        <p class="modal-footer">Already have an account? <a href="#" onclick="switchModal('login')">Log in</a></p>
+    </div>
+
+    <!-- Apply Modal -->
+    <div class="modal modal-large" id="modal-apply">
+        <button class="modal-close" onclick="closeModal()">×</button>
+        <h2>Apply for Sprint</h2>
+        <div class="apply-sprint-info" id="applySprintInfo">
+            <!-- Populated by JS -->
+        </div>
+        <form onsubmit="submitApplication(event)">
+            <div class="form-group">
+                <label>Why are you a great fit? (2-3 sentences)</label>
+                <textarea id="applyPitch" placeholder="Tell the business why you're the right person for this sprint..." required></textarea>
+            </div>
+            <div class="form-group">
+                <label>Relevant portfolio link (optional)</label>
+                <input type="url" id="applyPortfolio" placeholder="https://...">
+            </div>
+            <div class="form-group">
+                <label>When can you start?</label>
+                <select id="applyStart">
+                    <option value="immediately">Immediately</option>
+                    <option value="2days">In 2 days</option>
+                    <option value="nextweek">Next week</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Submit Application</button>
+        </form>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal modal-small" id="modal-success">
+        <div class="success-icon">✓</div>
+        <h2 id="successTitle">Success!</h2>
+        <p id="successMessage">Your action was completed successfully.</p>
+        <button class="btn btn-primary" onclick="closeModal()">Continue</button>
+    </div>
+
+    <!-- Submit Deliverables Modal -->
+    <div class="modal modal-large" id="modal-submit">
+        <button class="modal-close" onclick="closeModal()">×</button>
+        <h2>Submit Deliverables</h2>
+        <p style="color: #666; margin-bottom: 20px;">Instagram Reboot — Café Raval</p>
+        <form onsubmit="submitDeliverables(event)">
+            <div class="form-group">
+                <label>Deliverables Link (Google Drive, Dropbox, etc.)</label>
+                <input type="url" id="deliverableLink" placeholder="https://drive.google.com/..." required>
+            </div>
+            <div class="form-group">
+                <label>Summary of what's included</label>
+                <textarea id="deliverableSummary" placeholder="List all the deliverables you're submitting..."></textarea>
+            </div>
+            <div class="form-group">
+                <label><input type="checkbox" required> I confirm this work is complete and meets the sprint requirements</label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Submit for Review</button>
+        </form>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
